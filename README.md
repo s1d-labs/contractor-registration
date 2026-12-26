@@ -29,7 +29,7 @@ D03 and D04 (PSU and state medical corporation ban lists) of india.s1d.me. The s
 | `cpwd` | erp.cpwd.gov.in (proxy) | `-cpwd-contractors` (monthly) | C01 |
 | `statepwd` | state PWD / R&B / Works / PHED lists: PDF, HTML tables, an ASP.NET register | `-state-pwd` (Gujarat), `-state-pwd-maharashtra`, `-wb`, `-uttarakhand`, `-odisha`, `-tripura`, `-arunachal`, `-haryana` (monthly) | C02 |
 | `mes` | mes.gov.in (proxy, `91.124.42.x` only) | `-mes-works` (weekly) | C03 |
-| `rdso` | rdso.indianrailways.gov.in (proxy + India servers) | `-rdso-items` (monthly) | C04 |
+| `rdso` | rdso.indianrailways.gov.in (proxy) | `-rdso-items` (monthly) | C04 |
 | `nhai`, `morth` | nhai.gov.in, morth.gov.in (JSON APIs) | `-nhai-tenders` (daily), `-nhai-tender-archive`, `-nhai-pages`, `-morth-documents` (weekly) | C05 |
 | `pmgsy` (+ `pmgsyreg`), `emarg` | pmgsy.dord.gov.in (SSRS reports, drill-through), emarg.gov.in (proxy) | `-pmgsy-contractors`, `-pmgsy-agreements`, `-pmgsy-corenetwork`, `-pmgsy-completed`, `-pmgsy-maintenance`, `-emarg-roads` | C06 |
 | `banlists` | ban / holiday lists: BHEL, Oil India, OPaL, NHPC, NDDB, TNMSC, RMSC, GMSCL; BPCL and HPCL (proxy) | `-banlists`, `-banlists-in` (weekly) | D03, D04 |
