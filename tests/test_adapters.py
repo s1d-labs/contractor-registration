@@ -657,3 +657,12 @@ def test_banlists_fixed_header_and_short_rows():
               ["1", "M/S Kappa Foods", "28-10-2026", "21-03-2027", "AGM/MCS"]]]
     r = dict(banlists.to_records("irctc", banlists.table_rows(irctc), "test")).popitem()[1]
     assert r["firm"] == "M/S Kappa Foods" and r["upto"] == "21-03-2027" and r["from_date"] == "28-10-2026"
+
+
+def test_pmgsy_maintenance_record_id_ignores_spending_to_date():
+    from adapters import pmgsyreg
+    row = {"ims_road_name": "A to B", "ims_package_id": "P1", "main_tot_exp": "1.0", "main_cur_yr_exp": "0.5", "textbox6": "1"}
+    later = {**row, "main_tot_exp": "2.0", "main_cur_yr_exp": "1.5", "textbox6": "2"}
+    rid = lambda r: pmgsyreg.record_id("maintenance", 13, 2026, r)
+    assert rid(row) == rid(later)
+    assert rid(row) != rid({**row, "ims_package_id": "P2"})

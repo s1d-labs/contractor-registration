@@ -187,6 +187,16 @@ def start_session(ctx):
     return True
 
 
+# Spending to date: it changes between the monthly reads of the current year, so it must not be part of the record id
+CHANGING = {"main_tot_exp", "main_cur_yr_exp"}
+
+
+def record_id(kind, code, year, row):
+    """A stable id from the fields that name the road. The row number (textboxN) is left out. Pure."""
+    ident = [f"{a}={b}" for a, b in sorted(row.items()) if not a.startswith("textbox") and a not in CHANGING]
+    return f"{kind}-{code:02d}-{sha1(str(year), *ident)[:16]}"
+
+
 def run(ctx, payload):
     kind = payload["report"]
     if not start_session(ctx):
@@ -219,8 +229,6 @@ def run(ctx, payload):
                 **({"block": heading_block(head)} if kind == "corenetwork" else {}),
                 "report_heading": head, "source": f"{SITE}/Home/CitizenPage ({spec['title']})", "csv_path": stored.get("path")}
         for r in rows:
-            ident = [f"{a}={b}" for a, b in sorted(r.items()) if not a.startswith("textbox")]   # not the row number
-            rid = f"{kind}-{code:02d}-{sha1(str(payload.get('year', '')), *ident)[:16]}"
-            ctx.record(rid, {**base, **r})
+            ctx.record(record_id(kind, code, payload.get("year", ""), r), {**base, **r})
         n += len(rows)
     return n
